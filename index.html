@@ -143,7 +143,7 @@ h1{font:italic 400 clamp(23px,2.05vw,39px)/1.15 Georgia,"Times New Roman",serif;
 header,#guide{transition:opacity 1.4s}
 .prologue header,.prologue #guide,.cinema header,.cinema #guide{opacity:0;pointer-events:none}
 .prologue main,.prologue nav,.cinema nav{pointer-events:none}
-#dedication{position:fixed;inset:0;display:grid;place-items:center;z-index:40;background:linear-gradient(#0209124d,#010b19a6 47%,#020c1a33);transition:opacity .9s;user-select:none}
+#dedication{position:fixed;inset:0;display:grid;place-items:center;z-index:40;background:linear-gradient(#02091223,#010b198c 47%,#020c1a33);transition:opacity .9s;user-select:none}
 body:not(.prologue) #dedication{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .85s,visibility 0s .85s}
 .message{font:400 clamp(17px,min(4.6vw,3.35vh),31px)/2.06 var(--serif);text-align:center;letter-spacing:.08em;text-shadow:0 2px 10px #000b;margin-bottom:5vh}
 .dateline{display:flex;align-items:center;justify-content:center;gap:17px;font:12px Georgia,serif;letter-spacing:.31em;color:#f7dbb0;margin-bottom:4vh}
@@ -198,12 +198,30 @@ header{inset:1.9vh 2.2vw auto}
 @media(max-height:500px) and (orientation:landscape){#timeline{top:49%}#timeline h2{font-size:15px}#chapters button{height:15vh;font-size:13px}.brand h1{font-size:18px}}
 .landscape,.photons{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .photons{mix-blend-mode:screen}
-.prologue :is(.landscape,.photons,#world){visibility:hidden}
+.prologue :is(.landscape,.photons,#world,#orbit){visibility:hidden}
 body:not(.prologue) #sky{visibility:hidden}
-body:not(.prologue) #aurora{opacity:.52}
-.cinema #aurora{opacity:.18!important}
+body:not(.prologue) #aurora{opacity:.69}
+.cinema #aurora{opacity:.26!important}
 #water,#shade{display:none}
 body.galaxy #aurora{opacity:.19}
+#orbit{isolation:isolate}
+#orbit .card{width:var(--width);padding:0;border-radius:2px;background:linear-gradient(120deg,#fff4dc,#efddb9);box-shadow:0 2px 8px #000611bb,0 0 9px #ffdb853b;aspect-ratio:.86;transition:none;transform-origin:50% -25%;touch-action:none}
+#orbit .card img{inset:5% 5% auto;width:90%;height:81%;pointer-events:none}
+.card::before{content:'';position:absolute;bottom:100%;height:27%;width:1px;background:#ffde99}
+.card::after{content:'';position:absolute;top:-30%;width:4px;height:4px;border-radius:50%;background:#fff9d3;box-shadow:0 0 6px 2px #ffc461}
+.galaxy .card::before,.galaxy .card::after{display:none}
+#orbit .card:hover,#orbit .card:focus-visible{z-index:150!important;scale:1.24}
+#thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));overflow:auto;max-height:25dvh;padding:5px}
+#thumbs button{width:100%}
+#editor summary,#slides{font-size:14px;color:#ffe1aa;cursor:pointer}
+#changeStatus{margin:8px 0}
+#editor button:disabled{opacity:.48}
+#editor .row{gap:6px;font-size:14px}
+#editor .glass{padding:0 12px}
+#viewer #count{font-size:12px;letter-spacing:.08em}
+#portrait{max-height:54dvh}
+#note{max-height:12vh;overflow:auto}
+@media(max-width:380px){#viewer #count{font-size:10px}#editor .row{font-size:12px}}
 </style></head>
 <body class="prologue">
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -241,20 +259,24 @@ body.galaxy #aurora{opacity:.19}
 <section id="dedication" aria-label="写给你的话">
  <div class="message">
  <div class="dateline">TROMSØ <svg><use href="#spark"/></svg> DEC 2026</div>
- <p>那天站在特罗姆瑟的山顶，<br>我一直在想，怎么把这一整片夜色带给你。</p>
- <p>可我最想要的，其实很简单。<br>就是一转头，你也在。</p>
+ <p>你说，最喜欢的地方是挪威。<br>这句话，我一直记得。</p>
+ <p>所以今晚，我把挪威的极光搬来送你。<br>下一次，想牵着你的手，陪你一起抬头看。</p>
  <div class="signature">圣诞快乐，我的爱人。</div>
  </div>
  <button id="skip">看圣诞树 <span>›</span></button>
 </section>
-<dialog id="viewer"><div class="bar"><span id="count"></span><button aria-label="关闭相册" class="exit"><svg><use href="#close"/></svg></button></div>
+<dialog id="viewer"><div class="bar"><span id="count"></span><button id="slides">自动回放</button><button aria-label="关闭相册" class="exit"><svg><use href="#close"/></svg></button></div>
 <div class="frame"><img id="portrait" alt="相册照片" draggable="false"></div><p id="note"></p>
 <div class="row"><button class="glass" id="previous">上一张</button><button id="edit">编辑礼物</button><button class="glass" id="next">下一张</button></div></dialog>
 <dialog id="paper"><button class="exit" aria-label="收起信件"><svg><use href="#close"/></svg></button><div class="where">TROMSØ <svg><use href="#spark"/></svg> DEC 2026</div><div id="words"></div><div id="signed"></div><button id="return" class="gold">收好这封信</button></dialog>
 <dialog id="editor"><div class="bar"><h2>编辑礼物</h2><button class="exit" aria-label="关闭编辑"><svg><use href="#close"/></svg></button></div>
-<p>点照片替换，或一次选择四张。修改只在此页面生效，导出后可在其他设备打开。</p><div id="thumbs"></div><input type="file" accept="image/*" id="pick" multiple hidden>
-<div class="row"><button class="glass" id="choose">选择照片</button><span id="changeStatus" role="status"></span></div>
-<label>这张照片的话<input type="text" id="caption" maxlength="80"></label>
+<p>最多挂 100 张照片。点缩略图选中，修改后请导出网页保存。</p><div id="thumbs"></div><input type="file" accept="image/*" id="pick" multiple hidden>
+<div class="row"><button class="glass" id="choose">添加照片</button><button id="replacePhoto">替换这张</button><button id="removePhoto">移除这张</button></div>
+<p id="changeStatus" role="status"></p><label>这张照片的话<input type="text" id="caption" maxlength="80"></label>
+<details><summary>背景音乐</summary>
+<label>导入音频<input id="track" type="file" accept="audio/*"></label>
+<label>起播位置（秒）<input type="number" id="cue" min="0" step="1" value="120"></label>
+<p id="trackInfo" role="status">导入完整歌曲后，默认从 2 分钟开始循环到曲尾。</p></details>
 <label>给她的信<textarea id="message" rows="6" maxlength="1500"></textarea></label><label>署名<input type="text" id="signature" maxlength="40"></label>
 <div class="row"><button id="apply" class="glass">预览修改</button><button id="save" class="gold">导出网页</button></div></dialog>
 <dialog id="story">
@@ -4695,10 +4717,10 @@ function makeNorthernLights(){
     const spectrum=1.04+.54*sin(4.65*u+d*.73)+.24*cos(arc*1.14+d*.4)+.24*ridge+crown*.67+[0,1.72,-.63][k];
     const sprite=ribbons[floor(100+20*spectrum)%100];
     g.setTransform(1,0,dx/Math.max(1,dy),1,x,y);
-    g.globalAlpha=clamp(intensity*[.23,.072,.055][k]*(.6+.4*noise(3*q-.3*d))*(1-.40*crown));
+    g.globalAlpha=clamp(intensity*[.325,.098,.074][k]*(.6+.4*noise(3*q-.3*d))*(1-.40*crown));
     g.drawImage(sprite,-1,-.88*dy,2.15,dy);
     if(k===0&&i%4===0){
-     g.globalAlpha=.034;
+     g.globalAlpha=.052;
      g.drawImage(sprite,-6,-dy*.75,12,dy*1.12)
     }
    }
@@ -4752,18 +4774,56 @@ function draw(t){
    angle:rotation+.052*t,skyTurn:galRot,scatter:expansion,expanded:active,
    tone:'rose',motion:reduce?0:1,crown:{time:reduce?-16:0},drops:pigments,
    fires:fireworks,items:[],ornaments:[],trail:[],tide,streamLight:0});
- if(expansion>0)positionPhotos(t)
+ positionPhotos(t)
 }
-const cards=Array.from({length:4},(_,i)=>{
- const b=document.createElement('button'),img=new Image();b.className='card';img.alt='查看第 '+(i+1)+' 张回忆';img.src=gift.photos[i];b.append(img);b.hidden=true;b.onclick=()=>openPhoto(i);$('orbit').append(b);return b
-});
+let cards=[];
+function hangPhotos(){
+ $('orbit').replaceChildren();
+ const n=gift.photos.length;
+ const rows=n<=5?n:Math.ceil(Math.sqrt(n));
+ const slots=[];
+ for(let row=0;row<rows;row++){
+  const end=Math.round(n*((row+1)/rows)**1.37);
+  const count=end-slots.length;
+  for(let j=0;j<count;j++){
+   const h=.25+.62*(row+.45)/rows;
+   slots.push({h,offset:count===1?(row%2?.72:-.72):tau*j/count+row*.69})
+  }
+ }
+ cards=gift.photos.map((src,i)=>{
+  const b=document.createElement('button'),img=new Image();
+  b.className='card';b.hidden=true;img.alt='查看第 '+(i+1)+' 张回忆';img.src=src;img.draggable=false;b.append(img);
+  b.slotData=slots[i];b.onclick=()=>openPhoto(i);$('orbit').append(b);return b
+ });
+ lastWidth=0
+}
 function positionPhotos(t){
- const center=H*(mobile?.485:.475);
+ const n=cards.length,z=expansion;
+ const treeWidth=Math.min(mobile?35:53,T*.36/Math.sqrt(n),R*.59/Math.sqrt(n));
+ const galaxyWidth=Math.min(W*.25,H*.184,Math.sqrt(W*H*.28/n)*.84);
+ const width=Math.max(mobile?16:19,treeWidth)*(1-z)+z*galaxyWidth;
+ const cols=Math.ceil(Math.sqrt(n*W/H)),rows=Math.ceil(n/cols);
+ const turn=rotation+.052*(t-9);
+ const show=reduce||z>0?1:ease(clamp((t-8.1)/1.35));
  cards.forEach((b,i)=>{
- const a=i*pi/2+.76+galRot+t*.047,dx=Math.cos(a),dy=Math.sin(a);
- b.style.left=X+dx*W*(mobile?.298:.338)*expansion+'px';
- b.style.top=center+(dy*(mobile?.189:.202)-dx*(mobile?.033:.03))*H*expansion+'px';
- b.style.rotate=dx*8+'deg';b.style.opacity=clamp((expansion-.36)*1.7);b.style.zIndex=Math.round(6+dy*4)
+  const {h,offset}=b.slotData,a=turn+offset,depth=Math.cos(a);
+  const fade=n<=5?.54+.46*clamp((depth+.45)*1.4):ease(clamp((depth-.14)*2.9));
+  const opacity=(fade+(1-fade)*z)*show;
+  b.hidden=opacity<.04;
+  if(b.hidden)return;
+  const x=X+Math.sin(a)*h*R*.86,y=Y+(h+.039*depth*h)*T;
+  const angle=i*tau/n+.76+galRot+t*.047;
+  let gx=X+Math.cos(angle)*W*.322,gy=.47*H+Math.sin(angle)*H*.19;
+  if(n>5){
+   const col=i%cols,row=Math.floor(i/cols),span=Math.min(cols,n-row*cols);
+   const phase=galRot*.14+col/span;
+   gx=X+((phase+.5/span+100)%1-.5)*W*.84;
+   gy=(.135+.655*(row+.5)/rows+.013*Math.sin(t*.57+i))*H
+  }
+  b.style.left=x+(gx-x)*z+'px';b.style.top=y+(gy-y)*z+'px';
+  b.style.rotate=(6*Math.sin(i*2.4+1)+2*Math.sin(.9*t+i))+'deg';
+  b.style.setProperty('--width',width*(1-(1-z)*.15*(1-depth))+'px');
+  b.style.opacity=opacity;b.style.zIndex=Math.round(10+depth*8)
  })
 }
 const footer=document.querySelector('footer'),hint=$('guide'),aurora=makeNorthernLights();
@@ -4797,7 +4857,7 @@ function begin(){
 }
 $('skip').onclick=begin;
 $('replay').onclick=()=>{
- reading=true;readTime=skyTime=0;stage.inert=true;
+ reading=true;cards.forEach(b=>b.hidden=true);readTime=skyTime=0;stage.inert=true;
  $('dedication').inert=false;
  document.body.classList.add('prologue');
  reduce=false;ready();expansion=clock=rotation=galRot=skyShift=spin=pull=0;down=null;wave=-10;fireworks=[];launch=9.22;sequence=0
@@ -4859,7 +4919,7 @@ world.onpointerup=e=>{
 let index=0,editIndex=0,draft;
 const viewer=$('viewer'),paper=$('paper'),editor=$('editor'),song=$('song');
 function openPhoto(i){
- index=(i+4)%4;$('portrait').src=gift.photos[index];$('note').textContent=gift.notes[index];$('count').textContent='TROMSØ   ·   0'+(index+1)+' / 04';
+ const n=gift.photos.length;index=(i+n)%n;$('portrait').src=gift.photos[index];$('note').textContent=gift.notes[index];$('count').textContent='OUR MEMORIES  ·  '+(index+1)+' / '+n;
  if(!viewer.open)viewer.showModal()
 }
 $('album').onclick=()=>openPhoto(index);$('previous').onclick=()=>openPhoto(index-1);$('next').onclick=()=>openPhoto(index+1);
@@ -4876,47 +4936,122 @@ window.addEventListener('keydown',e=>{
  if(viewer.open&&e.key.startsWith('Arrow')){if(e.key==='ArrowRight')openPhoto(index+1);if(e.key==='ArrowLeft')openPhoto(index-1)}
  if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&mode==='galaxy')reset()
 });
-$('music').onclick=async()=>{
- if(song.paused){song.volume=.48;try{await song.play()}catch{setHint('音乐暂时无法播放，请再试一次');return}}else song.pause();
- const label=song.paused?'播放音乐':'暂停音乐';$('music').title=label;$('music').setAttribute('aria-label',label);$('music').setAttribute('aria-pressed',String(!song.paused))
-};
-const thumbs=cards.map((_,i)=>{
- const btn=document.createElement('button');const p=new Image();p.alt='编辑照片 '+(i+1);btn.append(p);$('thumbs').append(btn);
- btn.onclick=()=>{select(i);$('pick').click()};return btn
-});
-function select(i){
- editIndex=i;thumbs.forEach((btn,j)=>{btn.setAttribute('aria-pressed',String(i===j));btn.firstChild.src=draft.photos[j]});
- $('caption').value=draft.notes[i];$('changeStatus').textContent='当前为第 '+(i+1)+' 张'
-}
-$('edit').onclick=()=>{
- viewer.close();draft=JSON.parse(JSON.stringify(gift));$('signature').value=gift.sign;$('message').value=gift.letter;select(index);editor.showModal()
-};
-$('caption').oninput=e=>draft.notes[editIndex]=e.target.value;
-$('choose').onclick=()=>$('pick').click();
-$('pick').onchange=async e=>{
- const files=[...e.target.files].slice(0,4);if(!files.length)return;
- $('changeStatus').textContent='正在处理照片…';$('save').disabled=$('apply').disabled=true;
- const j=files.length===4?0:editIndex;
- try{
- const results=[];
- for(const file of files){
- const url=URL.createObjectURL(file),img=new Image();img.src=url;try{await img.decode()}finally{URL.revokeObjectURL(url)}
- const zoom=Math.min(1,1600/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=img.width*zoom;canvas.height=img.height*zoom;
- canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);results.push(canvas.toDataURL('image/jpeg',.87))
- }
- results.forEach((u,n)=>draft.photos[(j+n)%4]=u);select(j);$('changeStatus').textContent='已替换 '+files.length+' 张照片'
- }catch{$('changeStatus').textContent='读取失败，请选择 JPG 或 PNG 照片'}
- finally{e.target.value='';$('save').disabled=$('apply').disabled=false}
-};
-function apply(){draft.sign=$('signature').value;draft.letter=$('message').value;gift=draft;cards.forEach((b,i)=>b.firstChild.src=gift.photos[i]);editor.close();openPhoto(editIndex)}
-$('apply').onclick=apply;
-$('save').onclick=()=>{
- apply();downloadGift()
-};
 function downloadGift(){
  const html=original.replace($('gift').textContent,()=>JSON.stringify(gift).replace(/</g,'\\u003c'));
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 };
+hangPhotos();
+let timer=null,thumbs=[],replaceOne=false;
+function stopSlides(){clearInterval(timer);timer=null;$('slides').textContent='自动回放'}
+viewer.addEventListener('close',stopSlides);
+$('slides').onclick=()=>{
+ if(timer)return stopSlides();
+ $('slides').textContent='暂停回放';
+ timer=setInterval(()=>openPhoto(index+1),3400)
+};
+function audioState(){
+ const label=song.paused?'播放音乐':'暂停音乐';$('music').title=label;$('music').setAttribute('aria-label',label);$('music').setAttribute('aria-pressed',String(!song.paused))
+}
+song.onpause=song.onplay=audioState;
+function setMusic(){
+ if(!gift.track)return;
+ song.pause();song.loop=false;song.preload='metadata';
+ song.onloadedmetadata=()=>{song.currentTime=gift.cue<song.duration?gift.cue:0};
+ song.onended=()=>{song.currentTime=gift.cue<song.duration?gift.cue:0;song.play().catch(audioState)};
+ song.src=gift.track
+}
+setMusic();
+$('music').onclick=async()=>{
+ if(song.paused){song.volume=.48;try{await song.play()}catch{$('music').title='无法播放，请更换音频'}}else song.pause()
+};
+function select(i){
+ editIndex=i;thumbs.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+ $('caption').value=draft.notes[i]||'';
+ $('changeStatus').textContent='选中第 '+(i+1)+' 张，共 '+draft.photos.length+' 张';
+ $('removePhoto').disabled=draft.photos.length<=1;
+ $('choose').disabled=draft.photos.length>=100
+}
+function refreshThumbs(i){
+ $('thumbs').replaceChildren();
+ thumbs=draft.photos.map((src,j)=>{
+  const btn=document.createElement('button'),p=new Image();p.alt='编辑照片 '+(j+1);p.loading='lazy';p.src=src;btn.append(p);$('thumbs').append(btn);
+  btn.onclick=()=>select(j);return btn
+ });
+ select(i)
+}
+$('edit').onclick=()=>{
+ viewer.close();draft={...gift,photos:gift.photos.slice(),notes:gift.notes.slice()};$('signature').value=gift.sign;$('message').value=gift.letter;
+ $('cue').value=gift.cue??120;$('track').value='';refreshThumbs(index);editor.showModal()
+};
+$('caption').oninput=e=>draft.notes[editIndex]=e.target.value;
+$('removePhoto').onclick=()=>{
+ if(draft.photos.length<2)return;
+ draft.photos.splice(editIndex,1);draft.notes.splice(editIndex,1);
+ refreshThumbs(Math.min(editIndex,draft.photos.length-1))
+};
+function pickPhotos(one){
+ replaceOne=one;$('pick').multiple=!one;$('pick').click()
+}
+$('choose').onclick=()=>pickPhotos(false);
+$('replacePhoto').onclick=()=>pickPhotos(true);
+function busy(flag){
+ editor.querySelectorAll('button,input,textarea').forEach(el=>el.disabled=flag);
+ if(!flag)select(editIndex)
+}
+editor.oncancel=e=>{if($('apply').disabled)e.preventDefault()};
+$('pick').onchange=async e=>{
+ const files=[...e.target.files].slice(0,replaceOne?1:100-draft.photos.length);
+ if(!files.length)return;
+ const j=replaceOne?editIndex:draft.photos.length;
+ let failed=0;
+ busy(true);
+ try{
+  for(const [idx,file] of files.entries()){
+   $('changeStatus').textContent='正在整理照片 '+(idx+1)+' / '+files.length;
+   const url=URL.createObjectURL(file),img=new Image();
+   try{
+    img.src=url;await img.decode();
+    const zoom=Math.min(1,1280/Math.max(img.width,img.height)),canvas=document.createElement('canvas');
+    canvas.width=img.width*zoom;canvas.height=img.height*zoom;
+    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+    const pic=canvas.toDataURL('image/jpeg',.83);
+    if(replaceOne)draft.photos[j]=pic;
+    else{draft.photos.push(pic);draft.notes.push('')}
+    canvas.width=0
+   }catch{failed++}finally{URL.revokeObjectURL(url)}
+  }
+ }finally{
+  e.target.value='';refreshThumbs(Math.min(j,draft.photos.length-1));busy(false);
+  thumbs[editIndex].scrollIntoView({block:'nearest'});
+  if(failed)$('changeStatus').textContent+='，'+failed+' 张无法读取'
+ }
+};
+$('track').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ busy(true);
+ try{
+  const src=await new Promise((ok,fail)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=fail;reader.readAsDataURL(f)});
+  const check=new Audio();
+  await new Promise((ok,fail)=>{check.onloadedmetadata=ok;check.onerror=fail;check.preload='metadata';check.src=src});
+  if(!Number.isFinite(check.duration))throw Error();
+  draft.track=src;draft.duration=check.duration;
+  $('cue').value=check.duration>120?120:0;
+  $('trackInfo').textContent='已选择 '+f.name+'，共 '+Math.floor(check.duration)+' 秒。预览后点音符播放。'
+ }catch{$('trackInfo').textContent='无法读取，请换用 MP3 或 M4A 文件。'}
+ finally{busy(false)}
+};
+function apply(){
+ draft.sign=$('signature').value;draft.letter=$('message').value;
+ if(draft.track){
+  draft.cue=Math.max(0,Number($('cue').value)||0);
+  if(draft.cue>=draft.duration){$('trackInfo').textContent='起播位置超出音频时长';$('cue').focus();return false}
+ }
+ const changed=draft.track!==gift.track||draft.cue!==gift.cue;
+ gift=draft;if(changed)setMusic();
+ hangPhotos();editor.close();openPhoto(editIndex);return true
+}
+$('apply').onclick=apply;
+$('save').onclick=()=>{if(apply())downloadGift()};
 
 // Optional motion control. Sample luminance changes entirely in this tab.
 const video=$('motion').querySelector('video'),motionFrame=document.createElement('canvas'),cameraButton=$('camera'),toggle=$('gestures');
